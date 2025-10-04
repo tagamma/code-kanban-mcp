@@ -1,0 +1,28 @@
+
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "code-kanban-mcp"
+version = "0.1.0"
+description = "FastMCP server for Code Kanban VS Code extension"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["fastmcp>=0.4.0", "httpx>=0.28.1", "pydantic>=2.11.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "pytest-asyncio>=0.24.0", "pytest-httpx>=0.35.0"]
+
+[project.scripts]
+code-kanban-mcp = "code_kanban_mcp.server:main"
+
+[tool.setuptools]
+packages = ["code_kanban_mcp", "code_kanban_mcp.tools"]
+
+[tool.setuptools.package-data]
+code_kanban_mcp = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
